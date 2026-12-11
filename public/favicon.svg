@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="30" fill="#FACC15" />
+  <rect x="4" y="4" width="120" height="120" rx="26" stroke="#0F172A" stroke-opacity="0.12" stroke-width="3" />
+  <text
+    x="64"
+    y="72"
+    text-anchor="middle"
+    font-family="Plus Jakarta Sans, system-ui, -apple-system, sans-serif"
+    font-size="34"
+    font-weight="800"
+    letter-spacing="-1.2"
+    fill="#0F172A"
+  >
+    rydex
+  </text>
+  <rect x="28" y="84" width="72" height="6" rx="3" fill="#0F172A" />
+</svg>

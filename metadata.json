@@ -1,0 +1,6 @@
+{
+  "name": "Raftar",
+  "description": "Book Bike Taxis, Autos, Parcels, and Intercity Travel with live map tracking, upfront fares, and 4-digit OTP safety.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

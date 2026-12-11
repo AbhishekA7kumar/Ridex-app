@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Commuter profile, wallet balance, coins, language preference, and emergency contact.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "rating": { "type": "number" },
+        "walletBalance": { "type": "number" },
+        "coins": { "type": "number" },
+        "preferredPayment": { "type": "string", "enum": ["upi", "cash", "wallet", "coins"] },
+        "language": { "type": "string", "enum": ["en", "hi"] },
+        "activePowerPass": { "type": "string", "enum": ["none", "weekly", "monthly"] },
+        "emergencyName": { "type": "string", "maxLength": 80 },
+        "emergencyPhone": { "type": "string", "maxLength": 20 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "phone",
+        "email",
+        "rating",
+        "walletBalance",
+        "coins",
+        "preferredPayment",
+        "language",
+        "activePowerPass",
+        "updatedAt"
+      ]
+    },
+    "SavedPlace": {
+      "title": "SavedPlace",
+      "description": "User saved shortcut address such as Home, Work, or frequent Metro station.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "address": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "iconType": { "type": "string", "enum": ["home", "work", "pin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "label", "address", "lat", "lng", "iconType", "createdAt"]
+    },
+    "RideRecord": {
+      "title": "RideRecord",
+      "description": "Completed or cancelled Bike Taxi, Auto, Parcel, or Travel trip receipt.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "serviceType": { "type": "string", "enum": ["bike", "auto", "e_rickshaw", "parcel", "travel"] },
+        "pickupAddress": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "pickupLat": { "type": "number" },
+        "pickupLng": { "type": "number" },
+        "dropAddress": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "dropLat": { "type": "number" },
+        "dropLng": { "type": "number" },
+        "distanceKm": { "type": "number" },
+        "durationMin": { "type": "number" },
+        "totalFare": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["upi", "cash", "wallet", "coins"] },
+        "otp": { "type": "string", "minLength": 4, "maxLength": 4 },
+        "captainName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "vehicleModel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "vehiclePlate": { "type": "string", "minLength": 4, "maxLength": 24 },
+        "status": { "type": "string", "enum": ["completed", "cancelled"] },
+        "passengerRating": { "type": "number" },
+        "promoCode": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "serviceType",
+        "pickupAddress",
+        "pickupLat",
+        "pickupLng",
+        "dropAddress",
+        "dropLat",
+        "dropLng",
+        "distanceKm",
+        "durationMin",
+        "totalFare",
+        "paymentMethod",
+        "otp",
+        "captainName",
+        "vehicleModel",
+        "vehiclePlate",
+        "status",
+        "passengerRating",
+        "createdAt"
+      ]
+    },
+    "SupportClaim": {
+      "title": "SupportClaim",
+      "description": "Ride insurance, lost item, or fare review support ticket.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "rideId": { "type": "string", "maxLength": 128 },
+        "topic": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "topic", "description", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated commuter profile and wallet state."
+    },
+    "/users/{userId}/savedPlaces/{placeId}": {
+      "schema": { "$ref": "#/entities/SavedPlace" },
+      "description": "User saved pickup and drop locations."
+    },
+    "/users/{userId}/rides/{rideId}": {
+      "schema": { "$ref": "#/entities/RideRecord" },
+      "description": "User trip history and receipts."
+    },
+    "/users/{userId}/claims/{claimId}": {
+      "schema": { "$ref": "#/entities/SupportClaim" },
+      "description": "User safety, lost-item, and fare claims."
+    }
+  }
+}
